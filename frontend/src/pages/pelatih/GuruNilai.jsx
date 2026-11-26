@@ -409,7 +409,7 @@ const GuruNilai = () => {
                                         <button
                                             onClick={() => {
                                                 setIsEditingPertemuan(false);
-                                                fetchPertemuanData(tanggal);
+                                                fetchPertemuanData(selectedEkskul, tanggal);
                                             }}
                                             className="px-6 py-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-[2rem] font-bold text-sm transition-all"
                                         >

@@ -102,7 +102,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                     <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">
                         Nama Lengkap Penguji <span class="text-rose-500">*</span>
@@ -110,16 +110,6 @@
                     <div class="relative">
                         <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
                         <input type="text" id="testerName" placeholder="Masukkan nama lengkap..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy transition-all">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">
-                        Email Penguji <span class="text-rose-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
-                        <input type="email" id="testerEmail" placeholder="contoh@smpksantamaria2.sch.id" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy transition-all">
                     </div>
                 </div>
 
@@ -541,7 +531,6 @@
             if (confirm("Reset seluruh isian dan jawaban untuk peran ini?")) {
                 testResults[currentRole] = {};
                 document.getElementById('testerName').value = '';
-                document.getElementById('testerEmail').value = '';
                 document.getElementById('overallNotes').value = '';
                 renderQuestions();
                 lucide.createIcons();
@@ -624,7 +613,6 @@
             const results = testResults[currentRole] || {};
 
             const name = document.getElementById('testerName').value.trim();
-            const email = document.getElementById('testerEmail').value.trim();
             const dateStr = document.getElementById('testerDate').value || new Date().toISOString().split('T')[0];
             const notes = document.getElementById('overallNotes').value.trim() || 'Semua alur pengujian telah dievaluasi dan dicatat sesuai hasil uji lapangan.';
 
@@ -716,10 +704,9 @@
                 },
                 body: [
                     ['Nama Penguji', `: ${name}`, 'Tanggal Pengujian', `: ${formattedDate}`],
-                    ['Email Penguji', `: ${email || '-'}`, 'Aktor (Role)', `: ${roleMeta.title}`],
+                    ['Aktor (Role)', `: ${roleMeta.title}`, 'Tingkat Kepuasan', `: ${satisfaction}`],
                     ['Total Skenario Uji', `: ${totalQ} Butir Skenario`, 'Skenario Terjawab', `: ${answeredCount} dari ${totalQ} (${Math.round((answeredCount/totalQ)*100)}%)`],
-                    ['Hasil Lulus (Pass)', `: ${passCount} Butir (${passPct}%)`, 'Hasil Gagal (Fail)', `: ${failCount} Butir (${failPct}%)`],
-                    ['Tingkat Kepuasan', `: ${satisfaction}`, '', '']
+                    ['Hasil Lulus (Pass)', `: ${passCount} Butir (${passPct}%)`, 'Hasil Gagal (Fail)', `: ${failCount} Butir (${failPct}%)`]
                 ]
             });
 

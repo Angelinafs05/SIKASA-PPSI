@@ -51,7 +51,8 @@ require_once __DIR__ . '/controllers/TahunAjaranController.php';
 $method = $_SERVER['REQUEST_METHOD'];
 $uri    = $_SERVER['REQUEST_URI'];
 
-// Remove base path dynamically (support /SIKASA PPSI/backend or /SIKASA/backend)
+// Remove base path dynamically (support /ekstrakurikuler/backend, /SIKASA PPSI/backend, or /SIKASA/backend)
+$uri = preg_replace('#^/ekstrakurikuler/backend#i', '', $uri);
 $uri = preg_replace('#^/SIKASA(?:%20|\s+)PPSI/backend#i', '', $uri);
 $uri = preg_replace('#^/SIKASA/backend#i', '', $uri);
 
